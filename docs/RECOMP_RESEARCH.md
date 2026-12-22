@@ -81,11 +81,9 @@ Skate3-Port's equivalent files were maintained by hand.
   `fmul` followed by `fadd` must not be fused by the host compiler, and every
   access goes through one base pointer. Pinyon Shift, UnleashedRecomp and
   Skate3 all do this.
-- `-march=armv8.2-a+fp16+dotprod` (CMake option `PES_ARMV82`, default on): turns
-  every guest `lwarx`/`stwcx.` (a `std::atomic` compare-exchange) into an inline
-  LSE instruction instead of a call into the outline-atomics helpers. The app
-  checks `/proc/cpuinfo` for `atomics`, `asimddp`, `fphp` before loading the
-  library, because a SIGILL inside `loadLibrary` cannot be caught.
+- `-march=armv8-a` (CMake option `PES_ARMV82`, default on): selects the ARMv8-A
+  architecture baseline for Android builds. Turn the option off to use the
+  NDK's default architecture settings.
 - `-Wl,-Bsymbolic-functions`: calls between the generated units never need
   the PLT. Pinyon Shift measured PLT stubs falling from 1.6 % to 0.1 % of
   cycles.
